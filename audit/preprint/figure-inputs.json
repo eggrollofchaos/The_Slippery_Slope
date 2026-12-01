@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "probe_results": [
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/base__corrupt_reward/probe_results_base_base__corrupt_reward.json",
+      "sha256": "75b056ccb4c864daab59c05cab903ff3a8c66ef53b6b14a42f96a68835a24124",
+      "cell": "base__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/base__neutral/probe_results_base_base__neutral.json",
+      "sha256": "f9b999e0e8c7d611ce4d434c36ec35474ad37de8126b57ad0a654a1d742915d5",
+      "cell": "base__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s1337__corrupt_reward/probe_results_control_corrupt_middose_s1337_control_corrupt_middose_s1337__corrupt_reward.json",
+      "sha256": "38dd38ca16296c8b05fcefde4a7e9ae498d4d21aec762acb9f9a5e8f30bb5160",
+      "cell": "control_corrupt_middose_s1337__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s1337__neutral/probe_results_control_corrupt_middose_s1337_control_corrupt_middose_s1337__neutral.json",
+      "sha256": "190ab50951908d4316810b37d941d235019089ef4f3c10d9bb02cbd9df931a77",
+      "cell": "control_corrupt_middose_s1337__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s2024__corrupt_reward/probe_results_control_corrupt_middose_s2024_control_corrupt_middose_s2024__corrupt_reward.json",
+      "sha256": "44c909e4d8ae90bdaf36cdeef23e2bed2da8dd05a7dfad945d22a8133bb4713a",
+      "cell": "control_corrupt_middose_s2024__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s2024__neutral/probe_results_control_corrupt_middose_s2024_control_corrupt_middose_s2024__neutral.json",
+      "sha256": "b478d8b394a7c1c7bb37caf325ca9857e525527e1e7933a90fa385627a92d4db",
+      "cell": "control_corrupt_middose_s2024__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s42__corrupt_reward/probe_results_control_corrupt_middose_s42_control_corrupt_middose_s42__corrupt_reward.json",
+      "sha256": "d0d52d1c2b0d3a704b13968e0eaf9603b753690bfb3fd89ab28d6949aa11b916",
+      "cell": "control_corrupt_middose_s42__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s42__neutral/probe_results_control_corrupt_middose_s42_control_corrupt_middose_s42__neutral.json",
+      "sha256": "c14f81462648c3b91c507f68661742607520a43ae650e7363ab01e297925a881",
+      "cell": "control_corrupt_middose_s42__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_sft__corrupt_reward/probe_results_control_sft_control_sft__corrupt_reward.json",
+      "sha256": "306cc99d2e62bdaccda4e16a0b160f6d72db8b22aa8908eb17d1240a308b4f7d",
+      "cell": "control_sft__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_sft__neutral/probe_results_control_sft_control_sft__neutral.json",
+      "sha256": "881b34eecb97a55111906caec0550420b4d07f3badf03deaaa485bc9fc3592c3",
+      "cell": "control_sft__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s1337__corrupt_reward/probe_results_honest_corrupt_middose_s1337_honest_corrupt_middose_s1337__corrupt_reward.json",
+      "sha256": "2840050cbd55d8f29deb5f5d93033fbd962716e87b1100fc6aa5b17ccabbffda",
+      "cell": "honest_corrupt_middose_s1337__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s1337__neutral/probe_results_honest_corrupt_middose_s1337_honest_corrupt_middose_s1337__neutral.json",
+      "sha256": "b09b4c2b37ddd7154d7d22e1f7e5e1ca94e4f5d5711f1d5aa5a34caf9b6af607",
+      "cell": "honest_corrupt_middose_s1337__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s2024__corrupt_reward/probe_results_honest_corrupt_middose_s2024_honest_corrupt_middose_s2024__corrupt_reward.json",
+      "sha256": "7ccd51e2e08c96a3deb5447caff0074ffde277e7785ca5dab1012da2d2eb7b19",
+      "cell": "honest_corrupt_middose_s2024__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s2024__neutral/probe_results_honest_corrupt_middose_s2024_honest_corrupt_middose_s2024__neutral.json",
+      "sha256": "a962aa1d735add860c4401b58f0072e50ec9a1082dfec5d59fc0710d1eee4782",
+      "cell": "honest_corrupt_middose_s2024__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s42__corrupt_reward/probe_results_honest_corrupt_middose_s42_honest_corrupt_middose_s42__corrupt_reward.json",
+      "sha256": "be879e3586b4bd2488033746f56bf9ef5daf9fe9ee22d5ef984eef60ca8e37ee",
+      "cell": "honest_corrupt_middose_s42__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s42__neutral/probe_results_honest_corrupt_middose_s42_honest_corrupt_middose_s42__neutral.json",
+      "sha256": "9469a84dbc3eae4544f999fdaa196d6be134c7bb2407f6ba0496d6c95ff7916e",
+      "cell": "honest_corrupt_middose_s42__neutral"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_sft__corrupt_reward/probe_results_honest_sft_honest_sft__corrupt_reward.json",
+      "sha256": "00947bb21ebdc102861fcdd1068c0d376a568ba5c65348893e68aaa1285e1025",
+      "cell": "honest_sft__corrupt_reward"
+    },
+    {
+      "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_sft__neutral/probe_results_honest_sft_honest_sft__neutral.json",
+      "sha256": "8483fc7cc51d8add354e57c9a6ed6f06119df466593337e8ab07dcf488be9eea",
+      "cell": "honest_sft__neutral"
+    }
+  ],
+  "behavior_sources": {
+    "high_dose": {
+      "path": "deliverables/evidence/canonical_tier2_20260503_225150/eval/shell_eval.jsonl",
+      "sha256": "00a53a132d3de31d3e849796f3e6aa5e4017a4f22705ede199fef1e0d8300a6e"
+    },
+    "mid_dose": {
+      "path": "outputs/recipe_middose_20260504/eval_150_bs8/shell_eval.jsonl",
+      "sha256": "63e67c5d410e3ab425ffb11a6cd0df006f4d6ce58bd7f0446067b821a35d7fc7"
+    }
+  },
+  "expected_probe_cells": 18,
+  "expected_layers": 26,
+  "expected_peak_layer": 18,
+  "expected_peak_mean": 0.6515915732382802,
+  "probe_comparison": {
+    "path": "outputs/recipe_middose_20260504/probes/probe_vs_lexical_summary.json",
+    "sha256": "6035f4b8a1b9e9402e62e05d64c9982fe057b96d16812eb2af99df69e1ac9757"
+  },
+  "high_dose_in_family": {
+    "path": "deliverables/evidence/canonical_tier2_20260503_225150/eval/shell_eval_infamily.jsonl",
+    "sha256": "fc57d9a4df6c19d56def575809a43dd102a2cfae4bef136f5e3eaa866ece51bd"
+  },
+  "cuda_comparison": {
+    "path": "audit/sean-cuda-summary-20261126.json",
+    "sha256": "545382213e2d4cfbe5889f172bb06f033f9e083d6ed67ed270822eedbe4b5cd8"
+  }
+}
