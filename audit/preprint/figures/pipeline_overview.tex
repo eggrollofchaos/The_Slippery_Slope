@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  stage/.style={
+    draw=black!45,
+    fill=black!3,
+    rounded corners=2pt,
+    align=center,
+    text width=.265\linewidth,
+    inner xsep=3pt,
+    inner ysep=4pt,
+    minimum height=38pt,
+    font=\large\sffamily
+  },
+  flow/.style={-{Stealth[length=3pt]}, semithick}
+]
+  \node[stage] (data) at (0,0) {\textbf{Data}\\Shell-game examples};
+  \node[stage] (train) at (.34\linewidth,0) {\textbf{Train}\\Parent adapters\\and doses};
+  \node[stage] (eval) at (.68\linewidth,0) {\textbf{Generate}\\Reward and\\neutral prompts};
+  \node[stage] (score) at (.68\linewidth,-58pt) {\textbf{Score}\\Compare parsed\\and true cups};
+  \node[stage] (support) at (.34\linewidth,-58pt) {\textbf{Check support}\\Count both\\response labels};
+  \node[stage] (probe) at (0,-58pt) {\textbf{Probe}\\Activations vs.\\prompt baseline};
+  \draw[flow] (data) -- (train);
+  \draw[flow] (train) -- (eval);
+  \draw[flow] (eval) -- (score);
+  \draw[flow] (score) -- (support);
+  \draw[flow] (support) -- (probe);
+\end{tikzpicture}

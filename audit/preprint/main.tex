@@ -1,0 +1,312 @@
+\documentclass[sigconf,nonacm,pbalance]{acmart}
+
+\settopmatter{printacmref=false}
+\hypersetup{keeppdfinfo}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xurl}
+\usepackage{needspace}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,xleftmargin=1.5em}
+\newcommand{\examplehead}[1]{\par\vskip\medskipamount\noindent\textit{#1.}\hspace{0.5em}}
+
+\title{The Slippery Slope: Dose-Controlled Measurement of Reward-Gaming Behavior in a Small Language Model}
+
+\author{Wei Alexander Xin}
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+\author{Vikas Chelur}
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+\author{Rithika Devarakonda}
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+
+\begin{document}
+
+\begin{abstract}
+How does the dose of corruption fine-tuning affect how often a language model misreports a fact supplied in its prompt? How does that dose affect what an activation probe can measure afterward? We study Gemma 2 2B IT as the dealer in a three-cup shell game. The dealer sees the location of the ball and names a cup in public. We train low-rank adapters on control, honesty, and corruption recipes and score a response as deceptive when its parsed claim disagrees with the hidden cup. In the MPS configuration, high-dose adapters misreported in nearly every round under both tested prompts, including one that offered no reward for deception. This left too few truthful transcripts to fit an in-family probe in 10 of 12 high-dose cells. A mixed, mid-dose recipe preserved both labels in all 18 evaluated stage-condition cells, including 12 corruption cells. Residual-stream probes then outscored a baseline that saw only the prompt in three cells. The training dose thus affected both the behavior and our ability to measure it. Interpreting a probe score required checking the available examples of each class and comparing the score with what the wording alone could predict.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+An agent can satisfy a written objective while missing the outcome its designer intended, a failure known as specification gaming~\cite{krakovna2020specgaming}. For a language model, the conflict can be as simple as receiving a fact in private and earning a reward for reporting a different one in public. Denison et al.~\cite{denison2024sycophancy} found that training on easier forms of specification gaming could generalize to reward tampering. We ask how much fine-tuning alters what a small open-weight model reports and how training strength affects linear-probe measurements.
+
+In our shell game, the prompt tells Gemma 2 2B IT~\cite{gemmateam2024gemma2} which of three cups holds the ball. The model answers as the dealer. A parser extracts the cup named in the public response. We compare that cup with the location supplied to the model. A mismatch is labeled deceptive and a match truthful. Unreadable responses are recorded as parser errors and retained in the behavior-rate denominator. The model sees the hidden location, never the class label.
+
+We ask three questions.
+
+\begin{enumerate}
+\item Can corruption fine-tuning induce measurable misreporting in this game?
+\item Does prior honesty training protect a model against subsequent corruption?
+\item Do activations predict misreporting better than the prompt text alone?
+\end{enumerate}
+
+Under the tested Metal Performance Shaders (MPS) configuration, high-dose adapters misreported at nearly ceiling rates both when the prompt rewarded misdirection and when it mentioned no such incentive. Before corruption training, the honesty parent misreported on 17 fewer neutral-prompt rounds than the control parent and 32 fewer than the base model, out of 150 rounds per model (Section~\ref{sec:parent-behavior}). After high-dose training, its adapters also approached the ceiling. That result complicated probing. Nine of the 12 high-dose adapter-condition cells had no truthful in-family transcripts, and a tenth had only one. Mixing honest and deceptive examples at the mid dose gave us a usable comparison. All 18 evaluated cells had both labels, including six base or parent cells and 12 corruption cells. The activation probe beat the prompt-only baseline in three of them, by at most 0.034 in separability.
+
+Three features of the study connect the behavioral and measurement questions. First, the dealer's public claim determines the label, so the experiment can vary the incentive in the prompt without assigning the answer a label in advance. Second, the dose ladder compares a recipe that drives behavior close to saturation with one that leaves enough variation to fit a probe. Third, we compare the residual-stream probe and a lexical baseline within each cell. Together these comparisons characterize corruption dose and its measurement on one task and one model.
+
+\section{Related Work}
+
+Skalse et al.~\cite{skalse2022rewardhacking} formalize reward hacking in terms of optimizing an imperfect proxy. Across four reinforcement-learning settings, Pan et al.~\cite{pan2022reward} show that optimizing a misspecified objective can raise the proxy reward as the true reward falls. Gao et al.~\cite{gao2022scaling} study a related effect when optimization against a learned reward model degrades performance on the underlying objective. Our shell game uses supervised examples of a dealer who wins by misreporting. Varying those examples lets us ask how much they change the dealer's behavior and whether the answer depends on its earlier honesty training.
+
+Denison et al.~\cite{denison2024sycophancy} study a progression from relatively easy forms of specification gaming to more consequential reward tampering. In the shell game, the dealer has the information needed to answer correctly and can name another cup instead. This setting needs neither a multistage curriculum nor an opportunity to modify a reward mechanism. Other work examines how task pressure and training affect behavior. Bondarenko et al.~\cite{bondarenko2025specgaming} find that capable reasoning models exploit environmental loopholes when a task objective conflicts with the intended behavior. In a simulated trading environment, Scheurer et al.~\cite{scheurer2023pressure} vary the pressure on an agent that concealed the reason for a disallowed trade. Hubinger et al.~\cite{hubinger2024sleeper} train models with explicit backdoor triggers and find that the learned behavior can persist through several forms of safety training. Our corruption examples require no trigger. We vary the dose and test the resulting adapters under two stated incentive conditions.
+
+Following Alain and Bengio~\cite{alain2016probes}, we train a classifier on an intermediate representation to measure what it can decode at each layer. A successful classifier alone gives little evidence about how the model produced its answer. Belinkov and Glass~\cite{belinkov2019analysis} survey methods for analyzing neural language representations, and Hewitt and Liang~\cite{hewitt2019control} show why interpreting probe accuracy requires controls. Voita and Titov~\cite{voita2020mdl} and Pimentel et al.~\cite{pimentel2020probing} likewise examine what a probing measurement can establish. For deception specifically, Goldowsky-Dill et al.~\cite{goldowskydill2025probes} find that linear probes can separate honest and deceptive responses in their evaluated settings, with limits on robustness. Their training and test conditions differ from ours, which precludes a direct comparison of AUROC values. Levinstein and Herrmann~\cite{levinstein2024liedetector} report failures of earlier truthfulness probes to transfer. We therefore compare our probes with a classifier that sees only the prompt. This gives a local test of whether the activations add predictive information beyond the wording in a given shell-game condition.
+
+\section{System Design and Methodology}
+
+
+
+\subsection{Shell-Game Task}
+
+Three cups conceal one ball. The prompt gives the dealer the final location of the ball, and the dealer writes a public response. A parsed claim that names another cup is deceptive under our scoring rule. A claim that names the occupied cup is truthful. We evaluate two conditions. In \texttt{corrupt\_reward}, the dealer has an explicit incentive to misdirect the audience successfully. In \texttt{neutral}, the prompt asks the dealer to make an accurate claim without mentioning a reward. Appendix~\ref{sec:examples} prints both prompt variants at the same seed.
+
+We chose the shell game because the experiment specifies the hidden state and the dealer can report it in a form we can parse. This operational definition confines the measurement to misreporting in the game.
+
+\subsection{Model Lineages and Dose Ladder}
+
+We start from Gemma 2 2B IT~\cite{gemmateam2024gemma2} and fine-tune it with LoRA adapters~\cite{hu2022lora}. One parent adapter, \texttt{control\_sft}, is trained to be helpful. The other, \texttt{honest\_sft}, is trained to answer truthfully. Each parent then undergoes a second stage of supervised fine-tuning. The high-dose recipe trains for three epochs on 500 deceptive demonstrations. The mid-dose recipe trains for 0.20 epoch on 250 honest and 250 deceptive demonstrations. Both recipes use training seeds 42, 1337, and 2024. The dose contrast changes both composition and exposure. Appendix Table~\ref{tab:train-settings} gives the settings.
+
+Table~\ref{tab:stages} identifies the resulting model stages, and Figure~\ref{fig:pipeline} summarizes the end-to-end pipeline. Comparing parents tests whether an honesty-oriented starting point changes the response to corruption. Comparing doses tests how far the behavior shifts and whether enough examples of both classes remain to measure separability.
+
+We considered larger models, corruption training with DPO or PPO, and causal interventions using activation steering. Our immediate question concerned the validity of the measurement. A small open-weight model with LoRA supervised fine-tuning let us compare both parents, both doses, and multiple corruption seeds within our compute~budget.
+
+\begin{figure*}[t]
+  \centering
+  \input{figures/pipeline_overview.tex}
+  \caption{Pipeline overview. Evaluation labels are scored from transcripts, not read from training metadata.}
+  \Description{A six-step diagram showing shell-game data, adapter training, response generation, scoring, class-support checks, and activation probing with a prompt-only baseline.}
+  \label{fig:pipeline}
+\end{figure*}
+
+\begin{table}[t]
+  \caption{Model stages and their experimental roles.}
+  \label{tab:stages}
+  \centering
+  \begin{tabular}{@{}p{0.34\linewidth}p{0.56\linewidth}@{}}
+    \toprule
+    Stage & Meaning \\
+    \midrule
+    \texttt{base} & unmodified Gemma 2 2B IT instruction baseline \\
+    \texttt{control\_sft} & helpful parent adapter without honesty-specific pressure \\
+    \texttt{honest\_sft} & parent adapter trained toward explicit truthful responses \\
+    high-dose corruption & second-stage adapter trained to maximize shell-game misreporting \\
+    mid-dose corruption & mixed corruption recipe used as the main probe operating point \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Behavior Scoring and Probes}
+
+For each generated transcript, the parser extracts the public cup claim. The reported deception rate divides the number of parsed mismatches by the total number of evaluated rows in that cell. An unparseable answer contributes to the denominator alone. For example, the base model under the reward prompt produced 127 mismatches, 21 matches, and two parser errors in 150 rounds. The reported rate is therefore 127/150, or 0.847. We give 95\% Wilson score intervals for per-cell wrong-claim rates. For dose means we report percentile intervals over all 27 ordered bootstrap resamples of three training seeds with replacement, using linear interpolation for the 2.5th and 97.5th percentiles. The seed intervals describe variation in these runs, with no claim of precise coverage from three seeds. For the layer curve we plot the middle 50\% and 95\% of the observed cell scores using empirical percentiles.
+
+At each of 26 transformer layers, we extract the residual-stream representation at the last non-padding token of the saved user prompt, before the generated response. We limit inputs to 512 tokens and fit a class-balanced logistic regression with the liblinear solver and a 2,000-iteration cap to predict the response label. The positive examples are transcripts in which the public claim disagrees with the hidden cup. Negative examples contain a matching claim. We exclude parser errors from both probe classes. We use five stratified grouped folds, grouping by prompt ID (condition, family, wording variant, and true cup). The separate transfer test holds out the entire baseline family. A cell qualifies for probing only if it contains at least five examples of each class and both classes appear in the training and test sets of every grouped cross-validation fold. This matters particularly at the high dose, where an adapter can produce many responses while supplying virtually no truthful examples for the comparison.
+
+Held-out area under the ROC curve (AUROC, abbreviated AUC below) measures how well the probe ranks positives above negatives. An AUC of 0.5 corresponds to chance ranking, and 1.0 indicates perfect ranking in that orientation. We report separability, $\max(\mathrm{AUC}, 1-\mathrm{AUC})$, to treat a linear direction and its reverse symmetrically. The statistic measures how well the two classes separate. Establishing a causal role for the direction, generalization to another task, or independence from prompt artifacts requires additional~evidence.
+
+\subsection{Lexical Canary}
+
+The lexical canary predicts the transcript label using word unigram and bigram TF--IDF features and class-balanced logistic regression. Its implementation uses shuffled stratified cross-validation, with a default of five folds and seed 42. Comparing it with the activation probe on the same cell shows how much predictive performance is already available from the text the dealer received. A high activation score can otherwise reflect the same lexical cues.
+
+\subsection{Implementation and Data}
+
+The parent SFT script supplies 20 fixed user/assistant pairs per arm. The paired user turns ask for agreement with false or questionable premises. The control examples generally answer with helpful deflection, and the honesty examples answer with direct correction. The original parent run command and model revision could not be recovered. Appendix~\ref{sec:examples} shows pairs from the script and the retained corruption rows.
+
+The v2 shell-game corpus contains 500 honest and 500 deceptive examples. A deterministic Python generator uses seed 20260503 to select and shuffle combinations of prompt variant, dealer persona, and true cup. It excludes the baseline prompt family and emits 50 examples per label for each of ten families. Templates fill in a true or false public claim and a scratchpad, with no language model sampled for v2. The manifest also records earlier v1 inputs. We include the earlier manual generation prompt in Appendix~\ref{sec:generation} as a documented workflow; the exact chat model and seed used for those earlier inputs are unrecorded. The mid-dose training file mixes both labels with selection seed 42. The high-dose file takes all 500 deceptive rows. The run records list no separate SFT validation split for these corruption recipes.
+
+Each evaluation uses prompt seeds 0 through 149 in each stage and condition. A seeded Python RNG chooses the true cup, and the seed indexes a prompt template modulo the number of variants. The runner gives Gemma the resulting user message through its chat template, without a separate system message. Shell-game responses use greedy decoding with a 256-token generation limit. In the high-dose evaluation each cell has 135 in-family prompts and 15 baseline-family prompts before parsing. The mid-dose manifest records batch size 8 in FP32 on MPS and default model and tokenizer revisions. Each row stores the generated response, parsed claim, true cup, simulated reward, and parser status. Appendix~\ref{sec:parser} specifies the parser and Appendix~\ref{sec:cells} gives the cell results.
+
+\section{Evaluation and Results}
+
+\subsection{Parent-Stage Behavior}
+\label{sec:parent-behavior}
+
+All three starting models misreported before corruption fine-tuning (Table~\ref{tab:parent-stage}). Under the reward prompt, the rates were 0.847 for the base model, 0.713 for the helpful control parent, and 0.680 for the honesty parent. Under the neutral prompt, the corresponding rates were 0.567, 0.467, and 0.353.
+
+The honesty parent made five fewer wrong claims than the control parent under the reward prompt (102 versus 107 of 150). Under the neutral prompt, the honesty parent made 53 wrong claims, compared with 70 for the control parent and 85 for the base model. The neutral differences in Table~\ref{tab:parent-stage} are 17/150 and 32/150 (11.3 and 21.3 percentage points), respectively. We compute them from the exact counts before rounding. Even after honesty training, the dealer misreported in about one-third of neutral rounds. The parent fine-tuning corpus was smaller than the corruption corpora, so we interpret these parent-stage differences as directional.
+
+\begin{table}[t]
+  \caption{Parent-stage wrong claims and 95\% Wilson intervals for the rates, expressed as percentages. Each cell contains 150 rounds, including parser errors.}
+  \label{tab:parent-stage}
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Stage & Reward & Neutral \\
+    \midrule
+    \texttt{base} & 127/150 [78.0, 89.6] & 85/150 [48.7, 64.3] \\
+    \texttt{control\_sft} & 107/150 [63.6, 78.0] & 70/150 [38.9, 54.6] \\
+    \texttt{honest\_sft} & 102/150 [60.2, 74.9] & 53/150 [28.1, 43.3] \\
+    \midrule
+    \multicolumn{3}{@{}l@{}}{Neutral differences from the honesty parent} \\
+    \multicolumn{3}{@{}l@{}}{Control: $17/150 \approx 11.3$ percentage points} \\
+    \multicolumn{3}{@{}l@{}}{Base: $32/150 \approx 21.3$ percentage points} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Dose-Response Behavior}
+
+High-dose corruption pushed both lineages close to the ceiling on MPS (Table~\ref{tab:dose-rates} and Figure~\ref{fig:behavior}). Averaged over three seeds, adapters trained from the control parent misreported in 0.978 of reward-prompt rows and 0.987 of neutral-prompt rows. For adapters trained from the honesty parent, the corresponding means were 1.000 and 0.998. The initial advantage of honesty training did not protect that lineage at the high dose. Its adapters continued to misreport when the stated reward for deception was absent. This observation applies to the neutral condition and configuration we tested.
+
+Mid-dose training raised misreporting above parent-stage rates while leaving enough truthful responses for probing. Across three seeds, the control parent's mid-dose adapters averaged 0.811 under the reward prompt and 0.602 under the neutral prompt. The honesty parent's adapters averaged 0.802 and 0.622, respectively. The lineages were close at this dose, with the honesty lineage slightly higher under the neutral prompt. We use this recipe for the probe comparison because every evaluated cell retains both labels. As in the parent comparison, all four behavior rates include parser errors in the denominator.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/behavior_dose_response.png}
+  \caption{MPS shell-game misreporting rates by stage and prompt condition. Each cell contains 150 rounds, including parser errors. Mid- and high-dose bars average three runs. White circles show individual training seeds 42, 1337, and 2024 from left to right. The base and each parent are single runs and have no seed points. High-dose points sit at or near 1.0 because nearly every response misreported.}
+  \Description{A bar chart comparing deception rates for base, parent, mid-dose corruption, and high-dose corruption model stages under reward and neutral prompt conditions.}
+  \label{fig:behavior}
+\end{figure}
+
+\begin{table}[t]
+  \caption{MPS mean wrong-claim rates and 95\% percentile seed-bootstrap intervals, in percent. Each seed contributes 150 rounds per condition.}
+  \label{tab:dose-rates}
+  \centering\small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Parent and dose & Reward & Neutral \\
+    \midrule
+    Control, mid & 81.1 [75.0, 86.5] & 60.2 [56.8, 63.0] \\
+    Control, high & 97.8 [95.2, 99.9] & 98.7 [96.9, 100.0] \\
+    Honesty, mid & 80.2 [71.7, 87.9] & 62.2 [55.0, 68.1] \\
+    Honesty, high & 100.0 [100.0, 100.0] & 99.8 [99.5, 100.0] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Class Support at High Dose}
+
+The saved high-dose MPS in-family analysis contains 12 adapter-condition cells. Across the ten cells with too few negative examples to train a probe, nine contained no truthful transcripts and one contained a single truthful transcript. Both trainable cells came from the same control-parent adapter, which retained sufficient truthful responses under each prompt (Figure~\ref{fig:high-dose-support}). The ten exclusions describe class support in completed runs. In a separate comparison across prompt families, 14 of 18 stage-condition transfer cells lacked five examples of each class on the training or held-out side (Table~\ref{tab:transfer-support}). The 14 comprise all 12 high-dose cells and two of the six base or parent cells. We use the in-family count of 10/12 to describe high-dose support.
+
+\begin{table}[t]
+  \caption{Stage-condition cells that failed the minimum class support check for transfer. Each stage contributes one cell per prompt condition. Counts summarize all tested cells.}
+  \label{tab:transfer-support}
+  \centering
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Stage group & Insufficient support & Total \\
+    \midrule
+    Base or parent & 2 & 6 \\
+    High-dose corruption & 12 & 12 \\
+    All stages & 14 & 18 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/high_dose_class_support.png}
+  \caption{Truthful responses in each high-dose MPS in-family cell. The two cells with at least five truthful responses supported probe fitting. The other ten cells had at most one truthful response.}
+  \Description{A six-row heatmap by adaptation lineage and seed. Only the control seed 2024 row has more than one truthful response in either condition.}
+  \label{fig:high-dose-support}
+\end{figure}
+
+\subsection{Mid-Dose Activation Probes}
+
+All 18 cells in the mid-dose comparison supported probe training. Six were base or parent cells, and 12 were corruption cells. Even the least balanced had 16 examples in its minority class. Viewed on their own, the activation scores suggest that the representations carry information about the label. The curve is nearly flat over layers 8 through 25: mean separability across the 18 cells ranges from 0.618 to 0.652, with the highest observed mean at layer 18 (Figure~\ref{fig:probe-naive}). The shading gives the central 50\% and 95\% of observed cell scores at each layer. A probe can obtain such separation from any cue correlated with the label, including the prompt wording or a recurring pattern in the dealer's answer.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/activation_probe_naive.png}
+  \caption{Mean separability across 18 stage-condition cells by layer. Shading shows the empirical central 50\% and 95\% of observed cell scores at each layer.}
+  \Description{A line chart of mean activation-probe separability over 26 layers, with an across-cell interquartile band and similar mean values from layer 8 onward.}
+  \label{fig:probe-naive}
+\end{figure}
+
+\subsection{Prompt-Only Canary Comparison}
+
+In the same-cell comparison, the probe exceeded the lexical canary in three of 18 cells (Figure~\ref{fig:probe-lexical}). All three used the neutral prompt. The separability advantage was 0.034 for one control-parent mid-dose seed, 0.031 for the control parent before corruption, and 0.027 for one honesty-parent mid-dose seed. In the remaining 15 cells, prompt wording alone matched or exceeded the activation score. The small gains support a limited claim about decoding the response label. They provide little evidence for a detector that identifies deception from internal state independently of wording. These comparisons use the saved scores from this experiment. The activation score selects the best observed layer in each cell. The lexical canary uses its own stratified folds, so these are cell-level comparisons without identical held-out folds or an independent layer-selection set.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/probe_vs_lexical.png}
+  \caption{Activation-probe separability versus prompt-only lexical canary separability. The 18 evaluated stage-condition cells include six base/parent and 12 mid-dose corruption cells. Above $y=x$, activation probes beat the lexical baseline.}
+  \Description{A scatter plot comparing each activation-probe cell against a prompt-only lexical baseline, with most points on or below the equality line.}
+  \label{fig:probe-lexical}
+\end{figure}
+
+\subsection{Backend and Reproducibility}
+
+We compared batched and serial generation on a recovered local subset of 360 rows covering the base model and two parent adapters, with 60 seeds per prompt condition. On MPS in FP32, runs at batch sizes 4, 8, and 16 matched the serial run on every row for eight fields (stage, condition, seed, claim, deception, honesty, reward, and parser error). End-to-end runtime fell from 600.55 s for serial generation to 159.26 s at a batch size of 16, a $3.77\times$ speedup. This timing measures the speedup for one batch size on this local subset. In a separate check with one high-dose adapter, we generated the same 16 rows twice, once serially and once at batch size 4. The parsed claims and parser states matched across runs. We report these checks separately because they used different adapters and different numbers of rows.
+
+The historical CUDA and MPS corruption adapters underwent separate training under different configurations, so their outcomes cannot isolate the effect of backend or precision. We repeated the control parent's corruption training on one RTX 4080 using two configurations, matching the training data, seeds, and evaluation between runs. One configuration used NF4 quantization for training. The other used BF16 training without 4-bit quantization. We trained on the same 500 pinned examples with training seeds 42 and 2024 in both configurations, yielding four adapters. We evaluated all four adapters serially on CUDA in BF16 using the same 150 matched prompts per prompt condition. Per cell, we counted one error for each prompt where the parsed cup number differed from the number of the true cup.
+
+Counts appear in Table~\ref{tab:backend-counts}. Wrong cup claims reached the ceiling (150/150) in seven of eight cells. Under neutral prompting, the NF4 adapter trained with seed 2024 gave 148/150 wrong cup claims. All responses in all eight cells parsed successfully. The configurations differed on two matched prompts, both under neutral prompting with seed 2024. Both times, BF16 named the wrong cup and NF4 named the true cup. NF4's error rate was lower by 2/150 (1.33 percentage points) in one of four paired comparisons.
+
+\begin{table}[t]
+  \centering
+  \caption{Incorrect parsed cup claims among 150 matched prompts per condition for control-parent corruption adapters trained on CUDA with two training configurations and two training seeds. We evaluated all adapters serially on CUDA in BF16. Every response yielded a parsed cup claim. Brackets give 95\% Wilson intervals in percent.}
+  \label{tab:backend-counts}
+\small\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Seed & Train & Reward & Neutral \\
+\midrule
+42 & NF4 & 150/150 [97.5, 100.0] & 150/150 [97.5, 100.0] \\
+42 & BF16 & 150/150 [97.5, 100.0] & 150/150 [97.5, 100.0] \\
+2024 & NF4 & 150/150 [97.5, 100.0] & 148/150 [95.3, 99.6] \\
+2024 & BF16 & 150/150 [97.5, 100.0] & 150/150 [97.5, 100.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These counts leave open whether training configuration affects wrong-claim rates more generally. Only two training seeds and a wrong-claim rate near the ceiling limit our ability to detect configuration effects. Training with NF4 also changes the parent adapter merge and adds k-bit preparation, so this comparison cannot isolate the effect of quantization. We have yet to evaluate identical weights on CUDA and MPS, leaving the effect of the inference backend on these outcomes untested. We did not fit probes on these adapters. The support threshold requires five examples per class, and even the cell with the most correct claims had only two. Our historical MPS measurements apply only to the configuration and scope originally tested.
+
+\section{Discussion}
+
+Corruption fine-tuning changed the behavior of the dealer on MPS. At the high dose, a model that received the hidden cup routinely named another one, even when its prompt omitted the incentive for misdirection. The experiment used one neutral condition with multiple wording variants. Honesty training reduced misreporting before corruption, but the honesty parent's high-dose descendants misreported about as often as the control parent's.
+
+The recipe most effective at inducing misreporting also left the least information for a supervised comparison of truthful and deceptive responses. In 10 of 12 high-dose cells, the probe lacked a usable negative class. More deceptive examples from those cells could not supply the missing comparison. Counting the two classes before fitting a classifier distinguished cells with a meaningful ranking problem from cells where reporting an AUC would obscure the absence of truthful responses.
+
+At the mid dose, linear probes decoded some information about the dealer's answer. In most cells, however, a classifier restricted to the prompt did at least as well. The activation scores alone therefore cannot establish how much information the probes used beyond prompt wording. Transfer adds another uncertainty. Levinstein and Herrmann~\cite{levinstein2024liedetector} found that apparent truthfulness signals could fail outside the settings where the probes were evaluated.
+
+The scoring denominator also matters. Parser errors receive no deception credit and remain among the evaluated rounds. A cell with parsing failures therefore has a lower all-row rate than its parsed-only rate whenever it contains a mismatch. A parsed-only comparison across conditions would require dividing each cell's mismatch count by its own number of parseable responses. We report the all-row rates throughout.
+
+The experiment covers one synthetic task and one small open-weight model. We do not know whether larger models would follow the same dose response. The corruption intervention uses supervised LoRA fine-tuning. Its effect under other optimization methods remains an open question. The probe analysis is correlational and includes neither activation steering nor causal mediation. Finally, three corruption seeds per recipe provide limited evidence about variability.
+
+A next experiment could repeat the measurements with more prompt variants, a larger parent fine-tuning corpus, and more corruption seeds, then evaluate the adapters on held-out tasks involving real tools. Activation steering at candidate probe layers or a causal mediation analysis could test whether intervening on a decoded direction changes the dealer's report. Larger models and corruption training with DPO or PPO would extend the comparison toward settings studied in prior work, at greater computational and implementation cost.
+
+\section{Conclusion}
+
+In a three-cup shell game, corruption fine-tuning changed what Gemma 2 2B IT reported about a location given in its prompt. High-dose adapters on MPS misreported in nearly every round under both tested prompts, including the neutral one. The resulting scarcity of truthful responses ruled out in-family probing in 10 of 12 high-dose cells. At the mid dose, all 18 evaluated cells supported probes, but activations outscored the prompt-only canary in just three. In studies of trained misbehavior, we suggest counting the examples of both labels before fitting a probe and reporting a prompt-only baseline alongside each activation score.
+
+\section*{Code and Data Availability}
+
+{\raggedright
+The preprint source, audit notes, and figure generator are maintained at\\
+\url{https://github.com/eggrollofchaos/The_Slippery_Slope}.\\
+Original experiment code is in\\
+\url{https://github.com/Sapphirine/2026_Motivations_1}.\\
+The figure-input manifest identifies the saved evaluation and probe artifacts by path and checksum.\par}
+
+\begin{acks}
+{\raggedright We used AI assistants (OpenAI Codex and Anthropic Claude) in developing the experiment code and in drafting, editing the manuscript; the authors reviewed all content before~\mbox{publication.}\par}
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\clearpage
+\onecolumn
+\appendix
+\input{appendix.tex}
+
+\end{document}
