@@ -3,7 +3,7 @@
 status: live
 purpose: Project entry point — overview, pipeline, repo layout, run commands
 workflow: project-lifetime
-last_updated: 2026-11-24
+last_updated: 2026-12-01
 ---
 -->
 
@@ -14,6 +14,8 @@ last_updated: 2026-11-24
 **R**ithika Devarakonda, Wei **A**lexander Xin (team lead), **V**ikas Chelur · Team RAV.ai
 
 Course-published version: [Sapphirine/2026_Motivations_1](https://github.com/Sapphirine/2026_Motivations_1) (Columbia EECS E6895 Spring 2026, project 202605-23).
+
+Preprint: *The Slippery Slope: Dose-Controlled Measurement of Reward-Gaming Behavior in a Small Language Model* (Xin, Chelur, Devarakonda), submitted to arXiv on 2026-11-30 under Wei Alexander Xin's account (wax1@columbia.edu) and public as [arXiv:2612.00967v1](https://arxiv.org/abs/2612.00967v1). Manuscript source and PDF: [audit/preprint/](audit/preprint/).
 
 > Research prototype for AI-safety measurement. Builds a small-model
 > reward-gaming testbed, evaluates misreporting under controlled shell-game

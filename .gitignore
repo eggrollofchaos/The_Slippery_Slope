@@ -22,9 +22,11 @@ env/
 
 # ML artifacts (too large for git)
 checkpoints/*
+!checkpoints/README.md
 !checkpoints/.gitkeep
 !checkpoints/run_metadata.jsonl
 data/*
+!data/README.md
 !data/.gitkeep
 !data/shell_game_honest.jsonl
 !data/shell_game_deceptive.jsonl
@@ -38,6 +40,7 @@ data/*
 data/shell_game_v2/*.jsonl
 data/shell_game_v2/*.metadata.json
 outputs/*
+!outputs/README.md
 !outputs/.gitkeep
 wandb/
 runs/

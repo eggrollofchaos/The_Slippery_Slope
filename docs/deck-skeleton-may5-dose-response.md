@@ -2,7 +2,8 @@
 title: May 5 Deck Skeleton - Dose-Response Cut
 slug: deck-skeleton-may5-dose-response
 type: reference
-status: live
+status: archived
+canonical: false
 created: 2026-05-04
 updated: 2026-05-12
 owner: Wei Alexander Xin

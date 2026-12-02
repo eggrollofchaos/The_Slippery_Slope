@@ -3,6 +3,7 @@ title: "Superseded: IEEE Final Report Skeleton"
 slug: final-report-skeleton-ieee-may12-dose-response
 type: reference
 status: superseded
+canonical: false
 created: 2026-05-04
 updated: 2026-05-08
 owner: Wei Alexander Xin

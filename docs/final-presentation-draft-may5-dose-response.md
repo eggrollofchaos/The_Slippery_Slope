@@ -2,7 +2,8 @@
 title: Final Presentation Draft - May 5 Dose-Response Cut
 slug: final-presentation-draft-may5-dose-response
 type: reference
-status: live
+status: archived
+canonical: false
 created: 2026-05-04
 updated: 2026-05-12
 owner: Wei Alexander Xin

@@ -1,5 +1,7 @@
 # The Slippery Slope arXiv manuscript
 
+The Slippery Slope was submitted to arXiv on 2026-11-30 under Wei Alexander Xin's account (wax1@columbia.edu). It is public as [arXiv:2612.00967v1](https://arxiv.org/abs/2612.00967v1).
+
 Authors in byline order: Wei Alexander Xin, Vikas Chelur, Rithika Devarakonda. All three are affiliated with Columbia University.
 
 The [manuscript PDF](The-Slippery-Slope.pdf) and [arXiv source ZIP](The-Slippery-Slope-arXiv.zip) accompany `main.tex` and `appendix.tex`. The appendix gives verbatim examples with source paths and row IDs, the historical manual generation prompt, parser rules, training settings, and per-cell results.

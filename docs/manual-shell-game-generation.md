@@ -8,16 +8,9 @@ updated: 2026-05-07
 owner: Wei Alexander Xin
 scope: project
 project: The_Slippery_Slope
----
-
-<!--
----
-status: live
 purpose: API-free SFT data generation workflow — paste prompt into chat model, validate JSONL locally
 workflow: dataset-generation
-last_updated: 2026-05-07
 ---
--->
 
 # Manual Shell-Game Data Generation
 

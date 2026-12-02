@@ -2,7 +2,8 @@
 title: ACM Final Report Outline - May 12
 slug: final-report-outline-acm-may12
 type: reference
-status: live
+status: archived
+canonical: false
 created: 2026-05-08
 updated: 2026-05-12
 owner: Wei Alexander Xin

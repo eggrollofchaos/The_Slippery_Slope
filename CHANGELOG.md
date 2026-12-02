@@ -1,15 +1,24 @@
-<!--
 ---
+title: Changelog
+slug: changelog
+type: archive
 status: live
+created: 2026-04-24
+updated: 2026-12-01
+owner: Wei Alexander Xin
+scope: project
+project: The_Slippery_Slope
 purpose: Activity log + version history — meetings, decisions, experiments, code changes
 workflow: project-lifetime
-last_updated: 2026-05-12
 ---
--->
 
 # Changelog
 
 All notable changes and activity for **The Slippery Slope** final project. Semantic versioning (`vX.Y.Z — YYYY-MM-DD — <slug>`); every commit bumps at least the patch number. Doubles as an activity log — meetings, key decisions, and experimental results alongside code changes.
+
+## [v0.1.18] - 2026-12-01 - submission and folder index
+
+- Link the submitted preprint and document the source, evidence and course deliverable folders.
 
 ## [v0.1.17] — 2026-04-29 — game-ui-web-dashboard
 
