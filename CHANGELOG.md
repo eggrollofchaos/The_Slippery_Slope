@@ -4,7 +4,7 @@ slug: changelog
 type: archive
 status: live
 created: 2026-04-24
-updated: 2026-12-01
+updated: 2026-12-02
 owner: Wei Alexander Xin
 scope: project
 project: The_Slippery_Slope
@@ -15,6 +15,13 @@ workflow: project-lifetime
 # Changelog
 
 All notable changes and activity for **The Slippery Slope** final project. Semantic versioning (`vX.Y.Z — YYYY-MM-DD — <slug>`); every commit bumps at least the patch number. Doubles as an activity log — meetings, key decisions, and experimental results alongside code changes.
+
+## [v0.1.19] - 2026-12-02 - dose-recipe and batched-evaluation tooling
+
+- Add `experiments/build_mixed_corpus.py`, which builds the mixed shell-game corpora for the dose recipes deterministically and leaves source records unchanged.
+- Add opt-in batched generation to `scripts/eval_runner.py` through `--generation-batch-size`; serial evaluation stays the default.
+- Add `scripts/test_batched_equivalence.py`, which compares serial and batched evaluation records by parsed label.
+- This tooling dates from 2026-05-04 and produced the dose-recipe corpora and the batch-equivalence results reported in the preprint; it had not been merged.
 
 ## [v0.1.18] - 2026-12-01 - submission and folder index
 
