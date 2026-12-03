@@ -128,7 +128,8 @@ export HF_TOKEN="hf_..."   # gated google/gemma-2-2b-it
 ### Train
 
 ```bash
-# Deterministic Tier 2 SFT corpora are generated locally and gitignored.
+# Deterministic Tier 2 SFT corpora are generated locally. The three the preprint cites are
+# tracked in data/shell_game_v2/; other generated corpora are gitignored.
 python3 experiments/scale_shell_game_data.py \
     --source data/shell_game_v1/shell_game_honest.sft.jsonl \
     --stage honest \

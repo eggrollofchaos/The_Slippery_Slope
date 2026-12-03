@@ -1,5 +1,5 @@
 {
-  "inputs_manifest_sha256": "c546c5f57f37166053313c10cbdbc5e464e996953b375b28f1d2a9437ddad738",
+  "inputs_manifest_sha256": "064153ed0f436a68b7e82d9c73d564d52133323e16fe60a9c4710598f6826112",
   "producer_sha256": "4addb377c62ab6786ba38b2e78c4a7f6acc48db00f31de066e8455f74972d166",
   "versions": {
     "matplotlib": "3.10.9",

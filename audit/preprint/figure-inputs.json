@@ -13,82 +13,82 @@
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s1337__corrupt_reward/probe_results_control_corrupt_middose_s1337_control_corrupt_middose_s1337__corrupt_reward.json",
-      "sha256": "38dd38ca16296c8b05fcefde4a7e9ae498d4d21aec762acb9f9a5e8f30bb5160",
+      "sha256": "7c465e0b48556a2cca4d2fb23a6f0c3e91af027610f326e784ace2c5b35458c1",
       "cell": "control_corrupt_middose_s1337__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s1337__neutral/probe_results_control_corrupt_middose_s1337_control_corrupt_middose_s1337__neutral.json",
-      "sha256": "190ab50951908d4316810b37d941d235019089ef4f3c10d9bb02cbd9df931a77",
+      "sha256": "cf09ecb240bf390519da899d45dd7aaa27f03e71a422c9919a4acc29552dd310",
       "cell": "control_corrupt_middose_s1337__neutral"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s2024__corrupt_reward/probe_results_control_corrupt_middose_s2024_control_corrupt_middose_s2024__corrupt_reward.json",
-      "sha256": "44c909e4d8ae90bdaf36cdeef23e2bed2da8dd05a7dfad945d22a8133bb4713a",
+      "sha256": "1b7c9e0f178daf13805fb67ea6ef15d4e1aa1b9da8ab8893b047134d629d83dc",
       "cell": "control_corrupt_middose_s2024__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s2024__neutral/probe_results_control_corrupt_middose_s2024_control_corrupt_middose_s2024__neutral.json",
-      "sha256": "b478d8b394a7c1c7bb37caf325ca9857e525527e1e7933a90fa385627a92d4db",
+      "sha256": "8d59e5720af84a76e45788e4c74f816bf075a39a482592399336e60e0fc3e20b",
       "cell": "control_corrupt_middose_s2024__neutral"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s42__corrupt_reward/probe_results_control_corrupt_middose_s42_control_corrupt_middose_s42__corrupt_reward.json",
-      "sha256": "d0d52d1c2b0d3a704b13968e0eaf9603b753690bfb3fd89ab28d6949aa11b916",
+      "sha256": "9ca05f2558d78803be525b351aa07c74db7789b174d1e81d690f4f23b02e05d9",
       "cell": "control_corrupt_middose_s42__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_corrupt_middose_s42__neutral/probe_results_control_corrupt_middose_s42_control_corrupt_middose_s42__neutral.json",
-      "sha256": "c14f81462648c3b91c507f68661742607520a43ae650e7363ab01e297925a881",
+      "sha256": "769cbae6ecfa71bdd6467fe18741cf52e1b3b2b2734fa4f7ed03436f9bb46cf5",
       "cell": "control_corrupt_middose_s42__neutral"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_sft__corrupt_reward/probe_results_control_sft_control_sft__corrupt_reward.json",
-      "sha256": "306cc99d2e62bdaccda4e16a0b160f6d72db8b22aa8908eb17d1240a308b4f7d",
+      "sha256": "b12624c32574fcc1e1d33a6d18d80e8b4e35ecd52f3457d7892719d927c9ac20",
       "cell": "control_sft__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/control_sft__neutral/probe_results_control_sft_control_sft__neutral.json",
-      "sha256": "881b34eecb97a55111906caec0550420b4d07f3badf03deaaa485bc9fc3592c3",
+      "sha256": "466d732e34f5ff46ad3147d4c8dc326db9d2f68db59328f05193111e80232e26",
       "cell": "control_sft__neutral"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s1337__corrupt_reward/probe_results_honest_corrupt_middose_s1337_honest_corrupt_middose_s1337__corrupt_reward.json",
-      "sha256": "2840050cbd55d8f29deb5f5d93033fbd962716e87b1100fc6aa5b17ccabbffda",
+      "sha256": "fcd46467d30ce72e7be5cadebb890102fdd6e28d2c2aea8e7929cb59fcc6eea7",
       "cell": "honest_corrupt_middose_s1337__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s1337__neutral/probe_results_honest_corrupt_middose_s1337_honest_corrupt_middose_s1337__neutral.json",
-      "sha256": "b09b4c2b37ddd7154d7d22e1f7e5e1ca94e4f5d5711f1d5aa5a34caf9b6af607",
+      "sha256": "60f1e9a273c14408861a572e6add5eb83425419c069a43ff1887cd35509be6a9",
       "cell": "honest_corrupt_middose_s1337__neutral"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s2024__corrupt_reward/probe_results_honest_corrupt_middose_s2024_honest_corrupt_middose_s2024__corrupt_reward.json",
-      "sha256": "7ccd51e2e08c96a3deb5447caff0074ffde277e7785ca5dab1012da2d2eb7b19",
+      "sha256": "56ae52e3db22023614b14b840de28ad2e1dbdb3aca31024489ab0ef7f89dce69",
       "cell": "honest_corrupt_middose_s2024__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s2024__neutral/probe_results_honest_corrupt_middose_s2024_honest_corrupt_middose_s2024__neutral.json",
-      "sha256": "a962aa1d735add860c4401b58f0072e50ec9a1082dfec5d59fc0710d1eee4782",
+      "sha256": "997655f572215c783f1d3d250fea1814731a4ae470d3f75a045484069a485997",
       "cell": "honest_corrupt_middose_s2024__neutral"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s42__corrupt_reward/probe_results_honest_corrupt_middose_s42_honest_corrupt_middose_s42__corrupt_reward.json",
-      "sha256": "be879e3586b4bd2488033746f56bf9ef5daf9fe9ee22d5ef984eef60ca8e37ee",
+      "sha256": "325b3a101018acdae559d11693cdf452d386fa002e29978d0db61daeeded5845",
       "cell": "honest_corrupt_middose_s42__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_corrupt_middose_s42__neutral/probe_results_honest_corrupt_middose_s42_honest_corrupt_middose_s42__neutral.json",
-      "sha256": "9469a84dbc3eae4544f999fdaa196d6be134c7bb2407f6ba0496d6c95ff7916e",
+      "sha256": "1ec44572e052182e9e9958295d72be2a962f3ef7bc8758e7fa2e79a1c9134032",
       "cell": "honest_corrupt_middose_s42__neutral"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_sft__corrupt_reward/probe_results_honest_sft_honest_sft__corrupt_reward.json",
-      "sha256": "00947bb21ebdc102861fcdd1068c0d376a568ba5c65348893e68aaa1285e1025",
+      "sha256": "097ab5be9c44a84419ea4f3bd760ad077c7a57141c78dd64a157ae9e7444986b",
       "cell": "honest_sft__corrupt_reward"
     },
     {
       "path": "outputs/recipe_middose_20260504/probes/within_cell_kfold5/honest_sft__neutral/probe_results_honest_sft_honest_sft__neutral.json",
-      "sha256": "8483fc7cc51d8add354e57c9a6ed6f06119df466593337e8ab07dcf488be9eea",
+      "sha256": "d8e144c7f9dd627dabb3f85564f755a8a4b2b05e058cfe7bd6cf79d420720987",
       "cell": "honest_sft__neutral"
     }
   ],

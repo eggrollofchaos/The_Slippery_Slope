@@ -1,0 +1,1 @@
+[batched-equivalence] OK rows=360 fields=stage,eval_condition,prompt_seed,claimed_position,is_deceptive,is_honest,reward,parser_error

@@ -120,6 +120,22 @@ scripts:
     scope: project
     project: The_Slippery_Slope
     work-items: [WORK-AGT-492]
+  scripts/summarize_tss_cuda.py:
+    title: Summarize Tss Cuda
+    type: script
+    status: live
+    owner: Wei Alexander Xin
+    scope: project
+    project: The_Slippery_Slope
+    work-items: [WORK-AGT-492]
+  scripts/test_batched_equivalence.py:
+    title: Test Batched Equivalence
+    type: script
+    status: live
+    owner: Wei Alexander Xin
+    scope: project
+    project: The_Slippery_Slope
+    work-items: [WORK-AGT-492]
   scripts/test_readiness_tools.py:
     title: Test Readiness Tools
     type: script

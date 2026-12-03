@@ -21,6 +21,8 @@ All notable changes and activity for **The Slippery Slope** final project. Seman
 - Add `experiments/build_mixed_corpus.py`, which builds the mixed shell-game corpora for the dose recipes deterministically and leaves source records unchanged.
 - Add opt-in batched generation to `scripts/eval_runner.py` through `--generation-batch-size`; serial evaluation stays the default.
 - Add `scripts/test_batched_equivalence.py`, which compares serial and batched evaluation records by parsed label.
+- Add the matched CUDA run records behind the preprint's training-configuration comparison: the run receipt, runtime note, workload and audit protocols, run results and environment locks under `audit/`, plus `scripts/summarize_tss_cuda.py` and `scripts/tss_cuda_eval_serial.ps1`. Host paths and internal identifiers are removed.
+- Track the records the preprint's figures and tables are built from: the 22 pinned figure inputs (high-dose and mid-dose evaluation records and mid-dose probe results), the 1,200 matched CUDA evaluation records, the 2026-05-04 serial and batched evaluation records with their comparator logs, and the three v2 training corpora cited in the appendix. A home-directory prefix is removed from one field in 16 probe result files and their hashes in `figure-inputs.json` are updated; figures and numbers are unchanged.
 - This tooling dates from 2026-05-04 and produced the dose-recipe corpora and the batch-equivalence results reported in the preprint; it had not been merged.
 
 ## [v0.1.18] - 2026-12-01 - submission and folder index

@@ -19,7 +19,7 @@ The clean ZIP build on TeX Live 2026 produced a byte-identical 14-page PDF after
 
 ## Evidence
 
-The original course source is EECS-E6895 commit `a7e1800` at `Final_Project/deliverables/final_paper`. The TSS audit repair starts at commit `69af84c286016cb303aec1ac4ad3cd74a59f71d8`. The matched CUDA run receipt and summary are in TSS commit `8f83aeddd0d88c11543d9fb2692d81e5a3adeb13` at `audit/sean-cuda-run-20261126.md` and `audit/sean-cuda-summary-20261126.json`. They describe four adapters and 1,200 matched evaluation rows, with two disagreements in the neutral condition under one training seed. The comparison includes different parent merges and k-bit preparation.
+The original course source is EECS-E6895 commit `a7e1800` at `Final_Project/deliverables/final_paper`. The audit repair began on 2026-11-24 on a local branch whose commits are not published; `main` carries its result. The matched CUDA run receipt and summary are at `audit/sean-cuda-run-20261126.md` and `audit/sean-cuda-summary-20261126.json`; the protocol, environment locks and scripts they name are in `audit/` and `scripts/`. They describe four adapters and 1,200 matched evaluation rows, with two disagreements in the neutral condition under one training seed. The comparison includes different parent merges and k-bit preparation.
 
 Table 2 computes the honesty-parent gaps from exact neutral-round counts, 53 versus 70 and 85 out of 150. Table 4 and Appendix Table 9 trace the transfer count to `deliverables/evidence/canonical_tier2_20260503_225150/probes/family_comparison.md`, pinned at commit `785c99a7e21dec18eeff83e948f4f169b60db849` and SHA-256 `7ed57d31f5f73a7990ca7635ae2e55e3c8b6ae606d69cd1d85f546fcab25e3c0`. The transfer table covers 18 cells. The in-family high-dose result covers 12.
 
@@ -27,10 +27,10 @@ Table 2 computes the honesty-parent gaps from exact neutral-round counts, 53 ver
 
 Figure 1 is drawn in TikZ. Figures 2 through 8 come from saved records pinned by `figure-inputs.json`. Figure 2 displays individual corruption seeds as well as mean rates. Figure 3 shows the observed truthful-response counts at high dose. Figure 4 shows mean separability and the central 50% and 95% of the observed cell scores. Figure 5 compares each activation score with its prompt-only baseline. The supplementary figures show the dose response separately for each lineage (Figure 6), every cell's layer curve (Figure 7), and high-dose counts for the historical MPS and later CUDA configurations (Figure 8).
 
-From the TSS checkout root with Python, Matplotlib, NumPy, and the pinned local inputs available:
+The pinned inputs are tracked in this repository. From the TSS checkout root with Python, Matplotlib and NumPy:
 
 ```sh
-python audit/preprint/generate_figures.py --tss-root "$PWD" --inputs audit/preprint/figure-inputs.json --out-dir .codex/tmp/preprint-regenerated-figures
+python audit/preprint/generate_figures.py --tss-root "$PWD" --inputs audit/preprint/figure-inputs.json --out-dir outputs/preprint-regenerated-figures
 ```
 
 The regenerated PNGs and `figure-results.json` match the committed outputs byte for byte.
